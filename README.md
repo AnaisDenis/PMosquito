@@ -14,39 +14,32 @@ A range of parameters can be customized to match the specific requirements of yo
 
 👉 **Access the documentation site here:** [PMosquito Web Page](https://anaisdenis.github.io/PMosquito/)
 
-## Exigence 
+## Table of Contents
 
-To use this code, you need a CSV file in the following format:
+   * [Prerequisites](#prerequisites)
+   * [Install](#install)
+   * [Project Structure](#project-structure)
+   * [Input format](#input-format)
+   * [Tests files](#tests-files)
+   * [Output Files](#output-files)
+   * [Parameters](#Parameters)
+   * [Run Example](#run-example)
+   * [Contanct](#contact)
 
-- **object**: an integer identifier representing an object tracked over time.
+## Prerequisites
 
-- **time**: a decimal number representing the elapsed time in seconds.
+* terminal (or command prompt)
+* Python 3.7 or higher
+* pip (Python package installer)
+* virtual environment (recommended)
 
-- **XSplined**: the object's position along the X-axis (horizontal coordinate), expressed as a decimal number.
+For users unfamiliar with these tools, below you can find instructions to get you started.
 
-- **YSplined**: the object's position along the Y-axis (vertical coordinate), expressed as a decimal number.
-
-- **ZSplined**: the object's position along the Z-axis (depth or height), expressed as a decimal number.
-
-- **VXSplined**: the object's velocity along the X-axis, expressed as a decimal number.
-
-- **VYSplined**: the object's velocity along the Y-axis, expressed as a decimal number.
-
-- **VZSplined**: the object's velocity along the Z-axis, expressed as a decimal number.
-
-Each row of the file therefore corresponds to the state of an object at a given moment, including its spatial position and velocity in all three dimensions.
-
-Example (excerpt):
-
-| object 	| time 		| XSplined 	| YSplined 	| ZSplined 	| VXSplined 	| VYSplined 	| VZSplined 	|
-|---------------|---------------|---------------|---------------|---------------|---------------|---------------|---------------|
-| 1	 	| 3.151  	| 0.192		| -0.152	|-0.111		| 0.465 	| -0.050	| 0.403		|
-| 1 	 	| 3.171		| 0.201		| -0153		| -0.103	| 0.470		|-0.044		| 0.396	 	|
-
-
-## Installation of Pmosquito
-
+<details>
+    <summary>Instructions</summary>
+	  
 ### Open a terminal
+
 A terminal (or command prompt) is a tool that allows you to interact with your computer by typing text commands. Unlike a graphical interface (where you click buttons), the terminal allows you to execute specific instructions, such as launching a Python script, installing libraries, or navigating through your project folders.
 
 **Windows**: Press Windows + R, type cmd, and then press Enter.
@@ -161,9 +154,11 @@ Normally you should see your virtual environment name displayed in parentheses a
 
 You can extract this folder to the directory of your choice: you will find the .zip file in your downloads. Move it by right-clicking, cutting, and pasting it into the directory of your choice. Then right-click and extract here.
 
-### Install Pmosquito
+</details>
 
-Once your virtual environment is activated and you are in the project directory (the folder that contains `pyproject.toml`), install Pmosquito and its dependencies with:
+## Install
+
+Move in the project directory (the folder that contains `pyproject.toml`), install Pmosquito and its dependencies with:
 
     pip install .
 
@@ -204,8 +199,38 @@ The folder is organized as follows:
 			└── reconstitition_graphique.png 
 		└── PostProc_Filtered_2022_06_23_18_48_35_Splined_reconstitue 
 		
-
 ```
+
+## Input format 
+
+To use this code, you need a CSV file in the following format:
+
+- **object**: an integer identifier representing an object tracked over time.
+
+- **time**: a decimal number representing the elapsed time in seconds.
+
+- **XSplined**: the object's position along the X-axis (horizontal coordinate), expressed as a decimal number.
+
+- **YSplined**: the object's position along the Y-axis (vertical coordinate), expressed as a decimal number.
+
+- **ZSplined**: the object's position along the Z-axis (depth or height), expressed as a decimal number.
+
+- **VXSplined**: the object's velocity along the X-axis, expressed as a decimal number.
+
+- **VYSplined**: the object's velocity along the Y-axis, expressed as a decimal number.
+
+- **VZSplined**: the object's velocity along the Z-axis, expressed as a decimal number.
+
+Each row of the file therefore corresponds to the state of an object at a given moment, including its spatial position and velocity in all three dimensions.
+
+Example (excerpt):
+
+| object 	| time 		| XSplined 	| YSplined 	| ZSplined 	| VXSplined 	| VYSplined 	| VZSplined 	|
+|---------------|---------------|---------------|---------------|---------------|---------------|---------------|---------------|
+| 1	 	| 3.151  	| 0.192		| -0.152	|-0.111		| 0.465 	| -0.050	| 0.403		|
+| 1 	 	| 3.171		| 0.201		| -0153		| -0.103	| 0.470		|-0.044		| 0.396	 	|
+
+
 ## Tests files
 
 The test folder includes several different data files.
@@ -238,7 +263,7 @@ With option graphiques :
 	mirrored_duration_histogram.png # comparison of durations after reconstitution
 	reconstitition_graphique.png #  visual of the durations of the trajectories and their reconstructions
 
-## Available Parameters
+## Parameters
 
 You can customize trajectory reconstruction using the following parameters:
 
